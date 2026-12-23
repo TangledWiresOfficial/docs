@@ -16,7 +16,7 @@ For a web app that needs a database or other server-side features, use [Ruby on 
 
 Use [Patternfly](https://www.patternfly.org/) for building your frontend. (Example: [Stationary](https://github.com/TangledWiresOfficial/Stationary))
 
-If you need a package manager, prefer [`yarn`](https://yarnpkg.com/) over `npm`.
+If you need a package manager, use [`yarn`](https://yarnpkg.com/) over `npm`.
 
 ## Apps
 
