@@ -28,7 +28,7 @@ Set the name to whatever you like, then click "Select client" and choose the cli
 
 ![Mapper configuration page showing "Name" set to "stationary-sync-aud" and "Included Client Audience" set to "stationary-sync"](./assets/keycloak-mapper-config.png)
 
-When configuring Stationary Sync, the "audience" is the ID of the client you created, and the "issuer" is your account service. For Keycloak, the issuer will be "https://<keycloak-server>/realms/<realm>".
+When configuring Stationary Sync, the "audience" is the ID of the client you created, and the "issuer" is your account service. For Keycloak, the issuer will be "https://&lt;keycloak-server&gt;/realms/&lt;realm&gt;".
 
 ### Docker
 
