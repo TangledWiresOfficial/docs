@@ -13,15 +13,15 @@ Use this version wherever possible. There are three variants of the full logo:
 
 Light mode variant:
 
-![The word 'TangledWires' in black text next to a computer terminal](./logo_light.svg)
+![The word 'TangledWires' in black text next to a computer terminal](./assets/logo_light.svg)
 
 Dark mode variant:
 
-![The word 'TangledWires' in white text next to a computer terminal](./logo_dark.svg)
+![The word 'TangledWires' in white text next to a computer terminal](./assets/logo_dark.svg)
 
 Monochrome variant:
 
-![The word 'TangledWires' in black text next to a black computer terminal](./logo_monochrome.svg)
+![The word 'TangledWires' in black text next to a black computer terminal](./assets/logo_monochrome.svg)
 
 ## Icon only
 
@@ -29,11 +29,11 @@ Use this version when there is not enough room for the full text.
 
 Colour version:
 
-<img src="./icon.svg" alt="Computer terminal" width="128" />
+<img src="./assets/icon.svg" alt="Computer terminal" width="128" />
 
 Monochrome version:
 
-<img src="./icon_monochrome.svg" alt="Black computer terminal" width="128" />
+<img src="./assets/icon_monochrome.svg" alt="Black computer terminal" width="128" />
 
 # Colour
 
