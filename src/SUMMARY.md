@@ -1,6 +1,8 @@
 # Summary
 
 - [Home](README.md)
+- [Stationary Sync](stationary-sync/README.md)
+    - [Self hosting](stationary-sync/self-hosting.md)
 - [Developer Guide](developers/README.md)
     - [Brand](developers/brand/README.md)
     - [Choosing a language/framework](developers/choose/README.md)
