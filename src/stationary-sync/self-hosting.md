@@ -4,7 +4,33 @@ If you don't want to use the official TangledWires Stationary Sync service, you 
 
 We only support running Stationary Sync in production using the Docker image or Helm chart.
 
-## Docker
+## Setup
+
+Before setting up Stationary Sync, you must have an OIDC compatible account service running. This guide assumes you are using [Keycloak](https://www.keycloak.org/), but Sync should work with similar platforms such as [authentik](https://goauthentik.io/) or [Pocket ID](https://pocket-id.org/).
+
+In Keycloak, create a public client:
+
+![Form showing "Client authentication" disabled](./assets/keycloak-public-client.png)
+
+Set the list of valid redirect URIs and the list of web origins to:
+- `https://stationary.tangledwires.co.uk/*`
+- `stationary://*`
+- `http://tauri.localhost/*`
+- `http://localhost:1420/*`
+
+![List of valid redirect URIs and web origins](./assets/keycloak-login-settings.png)
+
+Once you have created the client, go to "Client scopes &gt; &lt;client&gt;-dedicated", then press "Configure a new mapper", and choose "Audience".
+
+![List of mappings with "Audience" circled](./assets/keycloak-mapper-list.png)
+
+Set the name to whatever you like, then click "Select client" and choose the client you created earlier.
+
+![Mapper configuration page showing "Name" set to "stationary-sync-aud" and "Included Client Audience" set to "stationary-sync"](./assets/keycloak-mapper-config.png)
+
+When configuring Stationary Sync, the "audience" is the ID of the client you created, and the "issuer" is your account service. For Keycloak, the issuer will be "https://<keycloak-server>/realms/<realm>".
+
+### Docker
 
 Example Docker Compose file:
 
@@ -30,10 +56,26 @@ volumes:
   stationary_sync_storage:
 ```
 
-## Helm
+### Helm
 
 ```shell
 helm install stationary-sync oci://ghcr.io/tangledwiresofficial/stationary-sync-chart
 ```
 
 See the full list of values [here](https://github.com/TangledWiresOfficial/stationary-sync/blob/main/chart/values.yaml).
+
+## Usage
+
+In Stationary, go to "Settings &gt; Advanced settings" and enter the URL to your Stationary Sync server, then press save.
+
+![Settings page showing a text input labeled "Custom Stationary Sync server"](./assets/stationary-settings.png)
+
+## Troubleshooting
+
+<details>
+<summary>"Your custom sync server is trying to use the official TangledWires account service, which is not allowed for security reasons."</summary>
+
+This error occurs when trying to login to a self-hosted Stationary Sync server and that server has `auth.issuer` (for Helm) or `STATIONARY_SYNC_AUTH_ISSUER` (for Docker) set to `auth.tangledwires.co.uk`. We don't allow this for security reasons, as it could allow an malicious server to steal account tokens.
+
+Solution: In your server config, change `auth.issuer` (for Helm) or `STATIONARY_SYNC_AUTH_ISSUER` (for Docker) to your own account service.
+</details>
